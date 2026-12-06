@@ -1,0 +1,167 @@
+
+<html>
+
+
+<head>
+  <title>Blinder's Kart</title>
+<style>
+    ol.progtrckr {
+        margin: 0;
+        padding: 0;
+        list-style-type None;
+    }
+    
+    ol.progtrckr li {
+        display: inline-block;
+        text-align: center;
+        line-height: 3.5em;
+    }
+    
+    ol.progtrckr[data-progtrckr-steps="2"] li { width: 49%; }
+    ol.progtrckr[data-progtrckr-steps="3"] li { width: 33%; }
+    ol.progtrckr[data-progtrckr-steps="4"] li { width: 24%; }
+    ol.progtrckr[data-progtrckr-steps="5"] li { width: 19%; }
+    ol.progtrckr[data-progtrckr-steps="6"] li { width: 16%; }
+    ol.progtrckr[data-progtrckr-steps="7"] li { width: 14%; }
+    ol.progtrckr[data-progtrckr-steps="8"] li { width: 12%; }
+    ol.progtrckr[data-progtrckr-steps="9"] li { width: 11%; }
+    
+    ol.progtrckr li.progtrckr-done {
+        color: black;
+        border-bottom: 4px solid yellowgreen;
+    }
+    ol.progtrckr li.progtrckr-todo {
+        color: silver; 
+        border-bottom: 4px solid silver;
+    }
+    
+    ol.progtrckr li:after {
+        content: "\00a0\00a0";
+    }
+    ol.progtrckr li:before {
+        position: relative;
+        bottom: -2.5em;
+        float: left;
+        left: 50%;
+        line-height: 1em;
+    }
+    ol.progtrckr li.progtrckr-done:before {
+        content: "\2713";
+        color: white;
+        background-color: yellowgreen;
+        height: 2.2em;
+        width: 2.2em;
+        line-height: 2.2em;
+        border: none;
+        border-radius: 2.2em;
+    }
+    ol.progtrckr li.progtrckr-todo:before {
+        content: "\039F";
+        color: silver;
+        background-color: white;
+        font-size: 2.2em;
+        bottom: -1.2em;
+    }
+    img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+    
+</style>    
+<style>
+    .button {
+      border: none;
+      color: white;
+      padding: 15px 32px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 4px 2px;
+      cursor: pointer;
+    }
+    .button2 {background-color: #008CBA;}    
+</style>
+
+</head>
+<body>
+  <script>
+     
+     
+    var msg = new SpeechSynthesisUtterance('your order of , sony bluetooth speaker , is successful');
+    var msg1 = new SpeechSynthesisUtterance('say ,  order status  ,   to track your product');
+    var msg2 = new SpeechSynthesisUtterance('or , say home to reach homepage');
+
+    
+   window.speechSynthesis.speak(msg);
+   window.speechSynthesis.speak(msg1);
+   window.speechSynthesis.speak(msg2);
+    
+ </script>
+    <div class="alan-btn"></div>
+    <script type="text/javascript"
+ src="https://studio.alan.app/web/lib/alan_lib.min.js"></script>
+<script>
+  var alanBtnInstance = alanBtn({
+    key: "8b521908f66024ab3ac7bc85070295fa2e956eca572e1d8b807a3e2338fdd0dc/stage",
+    onCommand: function (commandData) {
+      if (commandData.command === "go:back") {
+        //call client code that will react on the received command
+      }
+    },
+    rootEl: document.getElementById("alan-btn"),
+  });
+</script>
+<script src="https://unpkg.com/anycontrol/dist/index.umd.min.js"></script>
+<script>
+  
+  var ctrl = new anycontrol()
+
+  ctrl.addCommand("home", function() {
+    var timer = setTimeout(function() {
+    window.open("index.html","_self")
+  },3000);
+  });
+  ctrl.addCommand("order status", function() {
+    var timer = setTimeout(function() {
+    window.open("status1.html","_self")
+  },5000);
+  });
+  ctrl.start();
+
+</script>
+    <br>
+    <br>
+    <script>
+        function openhome() {
+    window.open("index.html","_self");
+  }
+      </script>
+    <h1 style="text-align:center;" >Order Sucessful </h1>
+    <img src="success.jpg" alt="logo" >
+
+        <div style = "position:absolute; right:270px; top:400px;">
+            <button class="button button2" onclick="openhome()">Home</button>
+         </div>
+
+    <br>
+    <h2>Your order of sony bluetooth speaker is successful!!</h2>
+    <h2>You can track your product status below</h2>
+    <br>
+
+    <ol class="progtrckr" data-progtrckr-steps="5">
+        <li class="progtrckr-done">Order Processing</li><!--
+     --><li class="progtrckr-done">Pre-Production</li><!--
+     --><li class="progtrckr-done">In Production</li><!--
+     --><li class="progtrckr-todo">Shipped</li><!--
+     --><li class="progtrckr-todo">Delivered</li>
+    </ol>
+
+
+
+</body>
+
+
+</html>
+
